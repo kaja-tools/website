@@ -41,9 +41,3 @@ export const stories: Story[] = [
     },
   },
 ];
-
-/* MOCK ONLY: what the selector looks like once there is more than one. */
-export const upcoming = [
-  { title: "Find the slow endpoints", ask: "Show me anything slower than 500 ms" },
-  { title: "Approve a write", ask: "Create the issue, but ask me first" },
-];
