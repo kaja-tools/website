@@ -1,17 +1,14 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Ask from "../../components/Ask.astro";
 import AppStoreBadge from "../../components/AppStoreBadge.astro";
 import Button from "../../components/Button.astro";
-import Icon from "../../components/Icon.astro";
-import LessonCanvas from "../../components/LessonCanvas.astro";
+import Shot from "../../components/Shot.astro";
 import Snippet from "../../components/Snippet.astro";
-import StoryCard from "../../components/StoryCard.astro";
-import { agentCalls } from "../../data/home";
-import { cropMaxWidth, cropStyle, shots } from "../../data/shots";
 import { stories } from "../../data/stories";
 
 const story = stories[0];
+const { ask, canvas, log } = story.pictures;
+const tools = { src: "/assets/story-linear-tools.png", width: 600, height: 735, alt: "Linear in the sidebar of Kaja, its tools listed as methods" };
 const label = "font-mono text-micro tracking-[0.16em] text-muted-foreground uppercase";
 const h2 = "mt-3 font-display text-pane font-semibold tracking-display text-balance";
 const p =
@@ -37,7 +34,7 @@ kaja.table(mine, (issue) => ({ id: issue.id, title: issue.title, status: issue.s
 ---
 
 <Layout title={`${story.title} - Kaja`} description={story.says}>
-  <article class="mx-auto w-full max-w-docs-main px-6 pt-12 pb-8 md:px-8 md:pt-16">
+  <article class="mx-auto w-full max-w-docs-main px-6 pt-12 pb-24 md:px-8 md:pt-16">
     <p class={label}><a href="/stories/" class="transition-colors hover:text-foreground">Stories</a> · {story.kind} · {story.api}</p>
     <h1 class="mt-5 font-display text-4xl/[1.08] font-bold tracking-hero text-balance md:text-title">{story.title}</h1>
     <p class="mt-5 max-w-copy text-intro/[1.6] text-pretty text-muted-foreground md:text-lede">{story.says}</p>
@@ -48,20 +45,7 @@ kaja.table(mine, (issue) => ({ id: issue.id, title: issue.title, status: issue.s
       <p class={p}>
         Open Claude Code, or any agent connected to Kaja, and ask in one sentence. You name the API. You do not name endpoints, write a spec or paste a token.
       </p>
-      <div class="mt-8 overflow-hidden rounded-frame border border-border bg-card shadow-frame">
-        <div class="flex h-10 items-center border-b border-border px-4 font-sans text-fine text-muted-foreground">Claude Code</div>
-        <div class="flex flex-col gap-5 p-5 md:p-7">
-          <div class="self-end"><Ask size="page">{story.ask}</Ask></div>
-          <div class="space-y-2.5 text-prose/[1.6]">
-            <p class="text-muted-foreground">Used Kaja ›</p>
-            <p>
-              I added Linear to Kaja as an MCP app and wrote a lesson: <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-fine"
-                >linear-mcp/lesson.ts</code
-              >. It ran clean. Only reads, no writes.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="mt-8 w-fit max-w-full rounded-frame border border-border bg-card p-3 shadow-frame"><Shot picture={ask} scale={1.2} bare /></div>
     </section>
 
     <section class={step}>
@@ -71,12 +55,7 @@ kaja.table(mine, (issue) => ({ id: issue.id, title: issue.title, status: issue.s
         The agent adds Linear at <code>https://mcp.linear.app/mcp</code>. Kaja opens the sign-in in your browser, so the credential never passes through the
         chat. Linear's 81 tools become typed methods.
       </p>
-      <div class="mt-8 flex max-w-md items-center gap-3.5 rounded-frame border border-border bg-card px-4 py-3.5 shadow-frame">
-        <span class="text-foreground"><Icon name="mcp" /></span>
-        <span class="font-medium">Linear</span>
-        <span class="text-fine text-muted-foreground">MCP · 81 tools</span>
-        <span class="ml-auto flex items-center gap-1.5 text-fine text-muted-foreground"><i class="size-1.5 rounded-full bg-emerald-500"></i>Signed in</span>
-      </div>
+      <div class="mt-8"><Shot picture={tools} /></div>
     </section>
 
     <section class={step}>
@@ -96,20 +75,17 @@ kaja.table(mine, (issue) => ({ id: issue.id, title: issue.title, status: issue.s
         Kaja draws the script as what it does. Captions become the lesson's text, and every call becomes what it returned: a table you can page, a payload you
         can open. This lesson found eight things, from the shape of an answer to how errors come back.
       </p>
-      <div class="mt-8"><LessonCanvas /></div>
+      <div class="mt-8"><Shot picture={canvas} /></div>
     </section>
 
     <section class={step}>
       <p class={label}>05 · Check</p>
       <h2 class={h2}>Check its work</h2>
       <p class={p}>
-        Nothing here is a summary you have to trust. Every call the lesson made is in the log with its request, response, headers, status and duration.
+        Nothing here is a summary you have to trust. Every call the lesson made is in the log with its request, response, headers, status and duration. The red
+        row is the lesson failing a call on purpose, to show how Linear reports an error.
       </p>
-      <div
-        class="mt-8 rounded-frame border border-border bg-card bg-no-repeat shadow-frame"
-        style={{ ...cropStyle(shots.run, agentCalls), maxWidth: cropMaxWidth(shots.run, agentCalls) }}
-      >
-      </div>
+      <div class="mt-8"><Shot picture={log} /></div>
     </section>
 
     <section class={step}>
@@ -132,11 +108,4 @@ kaja.table(mine, (issue) => ({ id: issue.id, title: issue.title, status: issue.s
       </div>
     </section>
   </article>
-
-  <section class="mx-auto w-full max-w-page px-6 pt-16 pb-24 md:px-8 md:pt-24">
-    <h2 class="font-display text-subsection font-bold tracking-display">More stories</h2>
-    <div class="mt-8 grid gap-5 md:grid-cols-2">
-      {stories.slice(1).map((s) => <StoryCard story={s} />)}
-    </div>
-  </section>
 </Layout>

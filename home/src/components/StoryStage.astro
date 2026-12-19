@@ -1,0 +1,166 @@
+---
+/* The home page's stories, in one of three layouts under review. Each shows a
+   story as what happened: the message, the canvas it left, the calls behind it.
+   `demo` adds the stories that are not written yet, to show the selector. */
+import { stories, upcoming } from "../data/stories";
+import Button from "./Button.astro";
+import Shot from "./Shot.astro";
+
+interface Props {
+  variant: "a" | "b" | "c";
+  demo?: boolean;
+}
+const { variant, demo = false } = Astro.props;
+const story = stories[0];
+const more = demo ? upcoming : [];
+const { ask, canvas, log } = story.pictures;
+const href = `/stories/${story.slug}/`;
+
+const label = "font-mono text-micro tracking-[0.16em] text-muted-foreground uppercase";
+const title = "font-display text-pane font-semibold tracking-display text-balance";
+const says = "mt-3 text-prose/[1.7] text-pretty text-muted-foreground";
+const chat = "w-fit max-w-full rounded-frame border border-border bg-card p-3 shadow-frame";
+---
+
+{
+  variant === "a" && (
+    <div>
+      {more.length > 0 && (
+        <div class="-mx-6 mt-10 flex gap-2 overflow-x-auto px-6 md:mx-0 md:px-0">
+          <span class="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">{story.title}</span>
+          {more.map((s) => (
+            <span class="shrink-0 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground">{s.title}</span>
+          ))}
+        </div>
+      )}
+      <div class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 rounded-xl border border-border bg-card/50 p-5 md:grid-cols-12 md:p-9">
+        <div class="md:col-span-4">
+          <p class={label}>01 · You ask your agent</p>
+          <div class:list={[chat, "mt-4"]}>
+            <Shot picture={ask} scale={1.4} bare />
+          </div>
+        </div>
+        <div class="md:col-span-8">
+          <p class={label}>02 · It builds the lesson in Kaja</p>
+          <Shot picture={canvas} class="mt-4" />
+        </div>
+        <div class="max-md:order-last md:col-span-4 md:self-end">
+          <h3 class={title}>{story.title}</h3>
+          <p class={says}>{story.says}</p>
+          <div class="mt-6">
+            <Button href={href} variant="outline" size="lg">
+              Read the story &rarr;
+            </Button>
+          </div>
+        </div>
+        <div class="md:col-span-8">
+          <p class={label}>03 · Every call stays inspectable</p>
+          <Shot picture={log} class="mt-4" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  variant === "b" && (
+    <div>
+      <div class="-mx-6 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:-mx-8 md:px-8">
+        <a href={href} class="group w-[88%] shrink-0 snap-center rounded-xl border border-border bg-card/50 p-5 md:w-[80%] md:p-9">
+          <div class="mx-auto max-w-3xl">
+            <div class:list={[chat, "relative z-10 -mb-5 ml-auto md:-mr-6"]}>
+              <Shot picture={ask} scale={1.4} bare />
+            </div>
+            <Shot picture={canvas} />
+            <div class="relative -mt-8 ml-auto w-[86%] md:-mr-6 md:w-[70%]">
+              <Shot picture={log} />
+            </div>
+          </div>
+          <p class:list={[label, "mt-8"]}>
+            {story.kind} · {story.api}
+          </p>
+          <h3 class:list={[title, "mt-3"]}>{story.title}</h3>
+          <p class:list={[says, "max-w-copy"]}>{story.says}</p>
+          <p class="mt-5 text-sm text-muted-foreground transition-colors group-hover:text-foreground">Read the story &rarr;</p>
+        </a>
+        {more.map((s) => (
+          <div class="flex w-[88%] shrink-0 snap-center flex-col justify-end rounded-xl border border-dashed border-border p-5 md:w-[80%] md:p-9">
+            <p class={label}>Next</p>
+            <h3 class:list={[title, "mt-3 text-muted-foreground"]}>{s.title}</h3>
+            <p class={says}>“{s.ask}”</p>
+          </div>
+        ))}
+      </div>
+      {more.length > 0 && (
+        <div class="mt-3 flex items-center justify-between">
+          <div class="flex gap-2">
+            <i class="h-1.5 w-6 rounded-full bg-foreground" />
+            {more.map(() => (
+              <i class="size-1.5 rounded-full bg-muted" />
+            ))}
+          </div>
+          <div class="hidden gap-2 md:flex">
+            <span class="grid size-9 place-items-center rounded-full border border-border text-muted-foreground">&larr;</span>
+            <span class="grid size-9 place-items-center rounded-full border border-border">&rarr;</span>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+{
+  variant === "c" && (
+    <div class="mt-10 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-12">
+      <div class="-mx-6 flex snap-x gap-3 overflow-x-auto px-6 md:col-span-4 md:mx-0 md:flex-col md:gap-1 md:overflow-visible md:px-0">
+        <div class="w-[78%] shrink-0 snap-start rounded-frame border border-border bg-card p-4 md:w-auto md:rounded-none md:border-0 md:border-l-2 md:border-foreground md:bg-transparent md:py-3 md:pl-5">
+          <p class={label}>{story.api}</p>
+          <p class="mt-2 font-display text-xl/[1.3] font-semibold tracking-display text-balance">“{story.ask}”</p>
+        </div>
+        {more.map((s) => (
+          <div class="w-[78%] shrink-0 snap-start rounded-frame border border-border p-4 md:w-auto md:rounded-none md:border-0 md:border-l-2 md:border-border md:py-3 md:pl-5">
+            <p class={label}>Soon</p>
+            <p class="mt-2 font-display text-xl/[1.3] font-semibold tracking-display text-balance text-muted-foreground">“{s.ask}”</p>
+          </div>
+        ))}
+        <div class="hidden md:mt-6 md:block md:pl-5">
+          <p class:list={[says, "!mt-0"]}>{story.says}</p>
+          <div class="mt-6">
+            <Button href={href} variant="outline" size="lg">
+              Read the story &rarr;
+            </Button>
+          </div>
+        </div>
+      </div>
+      <ol class="border-l border-wire md:col-span-8">
+        {[
+          { says: "You, in Claude Code", picture: ask, bubble: true },
+          { says: "The agent builds a lesson in Kaja", picture: canvas },
+          { says: "Every call it made, in the log", picture: log },
+        ].map((beat) => (
+          <li class="relative pb-8 pl-6 last:pb-0 md:pl-8">
+            <span class="absolute top-1.5 left-0 size-1.5 -translate-x-1/2 rounded-full bg-muted-foreground" />
+            <p class={label}>{beat.says}</p>
+            <div class="mt-3">
+              {beat.bubble ? (
+                <div class={chat}>
+                  <Shot picture={beat.picture} scale={1.4} bare />
+                </div>
+              ) : (
+                <Shot picture={beat.picture} />
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="md:hidden">
+        <p class:list={[says, "!mt-0"]}>{story.says}</p>
+        <div class="mt-6">
+          <Button href={href} variant="outline" size="lg">
+            Read the story &rarr;
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}

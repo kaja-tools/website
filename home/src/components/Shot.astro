@@ -1,0 +1,26 @@
+---
+/* A close-up, framed. Drawn no wider than half its pixels, so it stays sharp
+   on a retina screen. On a phone a framed picture is drawn larger than its
+   frame and clipped from the right, because the whole of it at that width is
+   text nobody can read. `bare` is for a picture that is its own shape already. */
+import type { Picture } from "../data/stories";
+interface Props {
+  picture: Picture;
+  scale?: number;
+  bare?: boolean;
+  class?: string;
+}
+const { picture, scale = 2, bare = false, class: className } = Astro.props;
+const width = `--shot: ${Math.round(picture.width / scale)}px`;
+const img = { src: picture.src, width: picture.width, height: picture.height, alt: picture.alt, loading: "lazy" as const };
+---
+
+{
+  bare ? (
+    <img {...img} style={width} class:list={["block h-auto w-(--shot) max-w-full", className]} />
+  ) : (
+    <div style={width} class:list={["w-(--shot) max-w-full overflow-hidden rounded-frame border border-border shadow-frame", className]}>
+      <img {...img} class="block h-auto w-full max-sm:w-[185%] max-sm:max-w-none" />
+    </div>
+  )
+}
