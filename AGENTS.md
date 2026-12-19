@@ -145,10 +145,11 @@ home/
 
 - `public/assets/` is screenshots and demo videos only.
 - **The site is told as stories, and a story is titled by the sentence it
-  starts from.** `data/stories.ts` is the list; the home page shows each as a
-  peek and `pages/stories/<slug>.astro` is the full telling, a short article of
-  numbered steps. A story that is listed before it is written has `ready:
-false` and links nowhere. "Stories" is the one word for them: use cases,
+  starts from.** `data/stories.ts` is the list; the home page opens on one, told
+  in real close-ups of the message, the canvas and the log, and
+  `pages/stories/<slug>.astro` is the full telling, a short article of numbered
+  steps. The header holds the ways in, so the home page repeats none of them,
+  and the map sits under the story as how Kaja works. "Stories" is the one word for them: use cases,
   recipes, walkthroughs and explorations were all considered.
 - **The palette is kaja-ui's.** The site is built from the same shadcn neutral
   tokens as the app — `background`, `foreground`, `card`, `muted`,
