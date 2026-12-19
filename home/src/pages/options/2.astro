@@ -1,0 +1,71 @@
+---
+/* MOCK ONLY: the home page as one split screen. */
+import Layout from "../../layouts/Layout.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+import Shot from "../../components/Shot.astro";
+import { stories } from "../../data/stories";
+
+const story = stories[0];
+const tagline = "Connect OpenAPI, MCP or gRPC, then explore it on your own or with an agent. Every request stays visible and inspectable.";
+const protocols = [
+  { name: "gRPC", mark: "grpc" },
+  { name: "OpenAPI", mark: "openapi" },
+  { name: "MCP", mark: "mcp" },
+  { name: "Twirp", mark: "twirp" },
+] as const;
+const label = "font-mono text-micro tracking-[0.16em] text-muted-foreground uppercase";
+const beats = [
+  { says: "You ask your agent", picture: story.pictures.ask, bubble: true },
+  { says: "It builds the lesson in Kaja", picture: story.pictures.canvas },
+  { says: "Every call stays inspectable", picture: story.pictures.log },
+];
+---
+
+<Layout title="Kaja: Explore APIs" description={tagline}>
+  <section class="mx-auto grid w-full max-w-page grid-cols-1 gap-x-12 gap-y-8 px-6 pt-8 pb-20 md:grid-cols-12 md:px-8 md:pt-12">
+    <div class="md:sticky md:top-24 md:col-span-4 md:self-start">
+      <h1 class="font-display text-4xl/[1.05] font-bold tracking-hero md:text-title">Explore any API.</h1>
+      <p class="mt-3 text-prose/[1.6] text-pretty text-muted-foreground md:text-intro/[1.55]">{tagline}</p>
+      <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-fine text-muted-foreground">
+        {
+          protocols.map((p) => (
+            <li class="flex items-center gap-2">
+              <Icon name={p.mark} size={14} />
+              {p.name}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8 hidden border-t border-border pt-6 md:block">
+        <p class={label}>{story.kind} · {story.api}</p>
+        <h2 class="mt-3 font-display text-xl/[1.25] font-semibold tracking-display">{story.title}</h2>
+        <div class="mt-5"><Button href={`/stories/${story.slug}/`} variant="outline">Read the story &rarr;</Button></div>
+      </div>
+    </div>
+    <ol class="md:col-span-8">
+      {
+        beats.map((beat, i) => (
+          <li class="pb-7 last:pb-0">
+            <p class={label}>
+              {String(i + 1).padStart(2, "0")} · {beat.says}
+            </p>
+            <div class="mt-3">
+              {beat.bubble ? (
+                <div class="w-fit max-w-full rounded-frame border border-border bg-card p-3 shadow-frame">
+                  <Shot picture={beat.picture} scale={1.4} bare />
+                </div>
+              ) : (
+                <Shot picture={beat.picture} />
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="md:hidden">
+      <h2 class="font-display text-xl/[1.25] font-semibold tracking-display">{story.title}</h2>
+      <div class="mt-5"><Button href={`/stories/${story.slug}/`} variant="outline">Read the story &rarr;</Button></div>
+    </div>
+  </section>
+</Layout>
