@@ -1,0 +1,77 @@
+---
+/* The lesson's canvas, drawn in markup until the story has a screenshot of the
+   app to take its place. */
+interface Props {
+  short?: boolean;
+}
+const { short = false } = Astro.props;
+
+const caption =
+  "text-fine/[1.6] text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-micro";
+const call = "flex items-center gap-2 font-mono text-fine";
+const dot = "size-2 rounded-full";
+const block = "mt-2 overflow-hidden rounded-md border border-border bg-background font-mono text-micro/[1.7]";
+const th = "px-3 py-1.5 text-left font-normal tracking-wider text-muted-foreground uppercase";
+const td = "border-t border-border px-3 py-1.5";
+---
+
+<div class="overflow-hidden rounded-frame border border-border bg-card shadow-crop">
+  <div class="flex h-10 items-center gap-3 border-b border-border px-3.5">
+    <span class="flex gap-1.5">
+      <i class="size-2.5 rounded-full bg-[#ff5f57]"></i><i class="size-2.5 rounded-full bg-[#febc2e]"></i><i class="size-2.5 rounded-full bg-[#28c840]"></i>
+    </span>
+    <span class="truncate font-mono text-micro"><span class="text-foreground">lesson</span><span class="text-muted-foreground">.ts · Run 1 · 2.4 s</span></span>
+    <span class="ml-auto hidden rounded-md bg-muted p-0.5 font-sans text-micro text-muted-foreground xs:flex">
+      <span class="px-2 py-0.5">Code</span><span class="rounded bg-accent px-2 py-0.5 text-foreground">Canvas</span><span class="px-2 py-0.5">Log</span>
+    </span>
+  </div>
+
+  <div class="space-y-5 p-4 md:p-5">
+    <div>
+      <p class={caption}><b>1. Answer shape.</b> Every MCP tool answers with <code>content</code> blocks. Linear puts JSON as text in one block.</p>
+      <p class:list={[call, "mt-2.5"]}><i class:list={[dot, "bg-emerald-500"]}></i>Tools.GetWorkspace<span class="text-muted-foreground">.json()</span></p>
+      <pre class:list={[block, "px-3 py-2 whitespace-pre-wrap"]}>{`{ "name": "Pickles", "urlKey": "pickles", "teams": 1 }`}</pre>
+    </div>
+
+    <div>
+      <p class={caption}><b>2. Names work as refs.</b> Team key, <code>"me"</code>, issue id like <code>PCK-1</code>. No UUID lookup needed.</p>
+      <p class:list={[call, "mt-2.5"]}><i class:list={[dot, "bg-emerald-500"]}></i>Tools.ListTeams</p>
+      <table class:list={[block, "w-full border-collapse"]}>
+        <tr><th class={th}>Key</th><th class={th}>Name</th><th class={th}>Visibility</th></tr>
+        <tr><td class={td}>PCK</td><td class={td}>Pickles</td><td class={td}>workspace</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <p class={caption}>
+        <b>3. Paging.</b>
+        <code>hasNextPage</code> and <code>cursor</code> live inside the JSON text. Send <code>cursor</code> back for the next page.
+      </p>
+      <p class:list={[call, "mt-2.5"]}><i class:list={[dot, "bg-emerald-500"]}></i>Tools.ListIssues</p>
+      <table class:list={[block, "w-full border-collapse"]}>
+        <tr><th class={th}>Id</th><th class={th}>Title</th><th class:list={[th, "hidden sm:table-cell"]}>Status</th></tr>
+        <tr><td class={td}>PCK-8</td><td class={td}>Streak counter resets at midnight</td><td class:list={[td, "hidden sm:table-cell"]}>In Progress</td></tr>
+        <tr><td class={td}>PCK-7</td><td class={td}>Add division practice</td><td class:list={[td, "hidden sm:table-cell"]}>Todo</td></tr>
+        <tr><td class={td}>PCK-6</td><td class={td}>Parent report email</td><td class:list={[td, "hidden sm:table-cell"]}>Backlog</td></tr>
+      </table>
+      <p class="mt-2 flex justify-between font-mono text-micro text-muted-foreground"><span>1–3</span><span>Next ›</span></p>
+    </div>
+
+    {
+      !short && (
+        <div>
+          <p class={caption}>
+            <b>5. Errors do not throw.</b> The tool answers <code>isError: true</code> with the reason as text.
+          </p>
+          <p class:list={[call, "mt-2.5"]}>
+            <i class:list={[dot, "bg-red-500"]} />
+            Tools.ListIssues<span class="text-muted-foreground">tool error</span>
+          </p>
+          <pre
+            class:list={[block, "px-3 py-2 whitespace-pre-wrap"]}
+          >{`{ "isError": true, "reason": "Invalid field \\"identifier\\". Allowed: title, status, …" }`}</pre>
+        </div>
+      )
+    }
+  </div>
+</div>

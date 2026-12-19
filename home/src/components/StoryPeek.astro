@@ -1,0 +1,32 @@
+---
+/* The first story, at the size the home page leads with: the sentence, the
+   three beats, and what it left on the canvas. */
+import type { Story } from "../data/stories";
+import Ask from "./Ask.astro";
+import Button from "./Button.astro";
+import LessonCanvas from "./LessonCanvas.astro";
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const label = "font-mono text-micro tracking-[0.16em] text-muted-foreground uppercase";
+---
+
+<div class="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:items-center md:gap-x-12">
+  <div class="min-w-0 md:col-span-5">
+    <p class={label}>{story.kind} · {story.api}</p>
+    <div class="mt-4"><Ask>{story.ask}</Ask></div>
+    <ol class="mt-7 space-y-3">
+      {
+        story.beats.map((beat, i) => (
+          <li class="flex gap-3 text-prose/[1.6] text-muted-foreground">
+            <span class="font-mono text-micro/[2.2] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+            <span class="text-foreground">{beat}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="mt-8"><Button href={`/stories/${story.slug}/`} variant="outline" size="lg">Read the story &rarr;</Button></div>
+  </div>
+  <div class="min-w-0 md:col-span-7"><LessonCanvas short /></div>
+</div>

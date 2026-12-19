@@ -1,0 +1,142 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Ask from "../../components/Ask.astro";
+import AppStoreBadge from "../../components/AppStoreBadge.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+import LessonCanvas from "../../components/LessonCanvas.astro";
+import Snippet from "../../components/Snippet.astro";
+import StoryCard from "../../components/StoryCard.astro";
+import { agentCalls } from "../../data/home";
+import { cropMaxWidth, cropStyle, shots } from "../../data/shots";
+import { stories } from "../../data/stories";
+
+const story = stories[0];
+const label = "font-mono text-micro tracking-[0.16em] text-muted-foreground uppercase";
+const h2 = "mt-3 font-display text-pane font-semibold tracking-display text-balance";
+const p =
+  "mt-4 max-w-copy text-intro/[1.7] text-pretty text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-fine [&_code]:text-foreground";
+const step = "pt-16 md:pt-20";
+
+const lesson = `
+import { Tools } from "Linear";
+import { kaja } from "kaja";
+
+// **1. Answer shape.** Every MCP tool answers with \`content\` blocks.
+// Linear puts JSON as text in one block.
+kaja.code(await Tools.GetWorkspace({}).json());
+
+// **2. Names work as refs.** Team key, \`"me"\`, issue id like \`PCK-1\`.
+const { teams } = await Tools.ListTeams({}).json();
+kaja.table(teams, ["key", "name", "visibility"]);
+
+// **3. Paging.** \`hasNextPage\` and \`cursor\` live inside the JSON text.
+const mine = kaja.pages((cursor) => Tools.ListIssues({ assignee: "me", cursor }).json());
+kaja.table(mine, (issue) => ({ id: issue.id, title: issue.title, status: issue.status }));
+`;
+---
+
+<Layout title={`${story.title} - Kaja`} description={story.says}>
+  <article class="mx-auto w-full max-w-docs-main px-6 pt-12 pb-8 md:px-8 md:pt-16">
+    <p class={label}><a href="/stories/" class="transition-colors hover:text-foreground">Stories</a> · {story.kind} · {story.api}</p>
+    <h1 class="mt-5 font-display text-4xl/[1.08] font-bold tracking-hero text-balance md:text-title">{story.title}</h1>
+    <p class="mt-5 max-w-copy text-intro/[1.6] text-pretty text-muted-foreground md:text-lede">{story.says}</p>
+
+    <section class={step}>
+      <p class={label}>01 · Ask</p>
+      <h2 class={h2}>Say what you want to learn</h2>
+      <p class={p}>
+        Open Claude Code, or any agent connected to Kaja, and ask in one sentence. You name the API. You do not name endpoints, write a spec or paste a token.
+      </p>
+      <div class="mt-8 overflow-hidden rounded-frame border border-border bg-card shadow-frame">
+        <div class="flex h-10 items-center border-b border-border px-4 font-sans text-fine text-muted-foreground">Claude Code</div>
+        <div class="flex flex-col gap-5 p-5 md:p-7">
+          <div class="self-end"><Ask size="page">{story.ask}</Ask></div>
+          <div class="space-y-2.5 text-prose/[1.6]">
+            <p class="text-muted-foreground">Used Kaja ›</p>
+            <p>
+              I added Linear to Kaja as an MCP app and wrote a lesson: <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-fine"
+                >linear-mcp/lesson.ts</code
+              >. It ran clean. Only reads, no writes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class={step}>
+      <p class={label}>02 · Connect</p>
+      <h2 class={h2}>The agent connects the API, you sign in</h2>
+      <p class={p}>
+        The agent adds Linear at <code>https://mcp.linear.app/mcp</code>. Kaja opens the sign-in in your browser, so the credential never passes through the
+        chat. Linear's 81 tools become typed methods.
+      </p>
+      <div class="mt-8 flex max-w-md items-center gap-3.5 rounded-frame border border-border bg-card px-4 py-3.5 shadow-frame">
+        <span class="text-foreground"><Icon name="mcp" /></span>
+        <span class="font-medium">Linear</span>
+        <span class="text-fine text-muted-foreground">MCP · 81 tools</span>
+        <span class="ml-auto flex items-center gap-1.5 text-fine text-muted-foreground"><i class="size-1.5 rounded-full bg-emerald-500"></i>Signed in</span>
+      </div>
+    </section>
+
+    <section class={step}>
+      <p class={label}>03 · Write</p>
+      <h2 class={h2}>It writes a lesson, not an answer</h2>
+      <p class={p}>
+        The lesson is a script. Each comment is a caption and each call under it is the proof. The agent ran it against your real workspace before it showed you
+        anything.
+      </p>
+      <div class="mt-8"><Snippet file="linear-mcp/lesson.ts" kind="script" lang="ts" code={lesson} /></div>
+    </section>
+
+    <section class={step}>
+      <p class={label}>04 · Read</p>
+      <h2 class={h2}>Read it on the canvas</h2>
+      <p class={p}>
+        Kaja draws the script as what it does. Captions become the lesson's text, and every call becomes what it returned: a table you can page, a payload you
+        can open. This lesson found eight things, from the shape of an answer to how errors come back.
+      </p>
+      <div class="mt-8"><LessonCanvas /></div>
+    </section>
+
+    <section class={step}>
+      <p class={label}>05 · Check</p>
+      <h2 class={h2}>Check its work</h2>
+      <p class={p}>
+        Nothing here is a summary you have to trust. Every call the lesson made is in the log with its request, response, headers, status and duration.
+      </p>
+      <div
+        class="mt-8 rounded-frame border border-border bg-card bg-no-repeat shadow-frame"
+        style={{ ...cropStyle(shots.run, agentCalls), maxWidth: cropMaxWidth(shots.run, agentCalls) }}
+      >
+      </div>
+    </section>
+
+    <section class={step}>
+      <p class={label}>06 · Keep</p>
+      <h2 class={h2}>Keep it, change it, run it again</h2>
+      <p class={p}>
+        The lesson is a file in your workspace. Change a value and run it again, or ask the agent for the next chapter: writes, behind an approval.
+      </p>
+    </section>
+
+    <section class="mt-16 rounded-frame border border-border bg-card p-6 md:mt-20 md:p-8">
+      <p class={label}>Try it</p>
+      <p class="mt-3 font-display text-xl/[1.3] font-semibold tracking-display text-balance">Swap Linear for any API you want to learn.</p>
+      <p class="mt-4 rounded-md border border-border bg-background px-4 py-3 font-mono text-fine/[1.6]">
+        Use Kaja to teach me how the <span class="text-code-key">GitHub API</span> works.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <AppStoreBadge href="https://apps.apple.com/us/app/kaja-for-grpc-and-twirp/id6761604205?mt=12" />
+        <Button href="/docs/desktop/" variant="outline" size="lg">Connect your agent &rarr;</Button>
+      </div>
+    </section>
+  </article>
+
+  <section class="mx-auto w-full max-w-page px-6 pt-16 pb-24 md:px-8 md:pt-24">
+    <h2 class="font-display text-subsection font-bold tracking-display">More stories</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {stories.slice(1).map((s) => <StoryCard story={s} />)}
+    </div>
+  </section>
+</Layout>

@@ -1,14 +1,13 @@
 ---
-/* The home page: what Kaja is, the one flow through it, what an agent does
-   inside it, and the way in again at the end. Four things, and the agent is
-   the last of them — everything that used to follow was the same claims a
-   second time, so the page stops where its argument does. */
+/* The home page: what Kaja is, the stories of what is done with it, and the
+   way in again at the end. */
 import Layout from "../layouts/Layout.astro";
-import AgentTask from "../components/AgentTask.astro";
 import AppStoreBadge from "../components/AppStoreBadge.astro";
 import Button from "../components/Button.astro";
 import Canvas from "../components/Canvas.astro";
-import Flow from "../components/Flow.astro";
+import StoryCard from "../components/StoryCard.astro";
+import StoryPeek from "../components/StoryPeek.astro";
+import { stories } from "../data/stories";
 import Section from "../components/Section.astro";
 
 const frame = "mx-auto w-full max-w-page px-6 md:px-8";
@@ -16,18 +15,17 @@ const frame = "mx-auto w-full max-w-page px-6 md:px-8";
 const appStore = "https://apps.apple.com/us/app/kaja-for-grpc-and-twirp/id6761604205?mt=12";
 const demo = "https://demo.kaja.tools/";
 
-const tagline =
-  "Connect OpenAPI, MCP, or gRPC. Explore APIs yourself, or let an agent write and run typed scripts. Every request stays visible and inspectable.";
+const tagline = "Connect OpenAPI, MCP or gRPC, then explore it on your own or with an agent. Every request stays visible and inspectable.";
 ---
 
-<Layout title="Kaja - The API client for people and agents" description={tagline}>
+<Layout title="Kaja - Explore any API" description={tagline}>
   <section class="pt-14 md:pt-16">
     <div class:list={[frame, "text-center"]}>
       <h1
         class="mx-auto mb-5 max-w-headline animate-rise font-display text-4xl/[1.05] font-bold tracking-hero text-balance opacity-0 md:text-hero"
         style={{ animationDelay: "0.12s" }}
       >
-        The API client for people and agents.
+        Explore any API.
       </h1>
       <p
         class="mx-auto mb-8 max-w-tagline animate-rise text-intro/[1.55] text-pretty text-muted-foreground opacity-0 md:text-lede"
@@ -66,15 +64,12 @@ const tagline =
     </div>
   </section>
 
-  <Section title="Connect. Run. Inspect." lead="One window: your APIs on the left, the script in the middle, and every call it made underneath.">
-    <Flow />
-  </Section>
-
-  <Section
-    title="Agents can do the work without becoming a black box."
-    lead="Let an agent write and run TypeScript against your APIs. Every request it makes appears alongside your own."
-  >
-    <AgentTask />
+  <Section title="Start with a sentence." lead="Stories of what people and agents do with Kaja. Each one is short enough to try today.">
+    <StoryPeek story={stories[0]} />
+    <div class="mt-14 grid gap-5 md:mt-20 md:grid-cols-2">
+      {stories.slice(1).map((story) => <StoryCard story={story} />)}
+    </div>
+    <p class="mt-8"><a href="/stories/" class="text-sm text-muted-foreground transition-colors hover:text-foreground">All stories &rarr;</a></p>
   </Section>
 
   {

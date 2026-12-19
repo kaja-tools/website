@@ -1,0 +1,16 @@
+---
+/* The sentence a story starts from, drawn as the message it was typed as. */
+interface Props {
+  size?: "peek" | "page";
+}
+const { size = "peek" } = Astro.props;
+---
+
+<blockquote
+  class:list={[
+    "w-fit max-w-full rounded-2xl rounded-br-md border border-border bg-muted px-5 py-3.5 text-pretty",
+    size === "page" ? "text-lede/[1.5]" : "text-intro/[1.5]",
+  ]}
+>
+  <slot />
+</blockquote>
