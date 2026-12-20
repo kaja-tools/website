@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Section from "../../components/Section.astro";
+import StoryCard from "../../components/StoryCard.astro";
+import { stories } from "../../data/stories";
+---
+
+<Layout title="Stories - Kaja" description="What people and agents do with Kaja, one short story at a time.">
+  <Section title="Stories" lead="What people and agents do with Kaja. Each one starts from a sentence and ends on the canvas." class="pb-24 !pt-16 md:!pt-20">
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {stories.map((story) => <StoryCard story={story} />)}
+    </div>
+  </Section>
+</Layout>

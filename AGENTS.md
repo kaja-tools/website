@@ -50,6 +50,7 @@ still supported by kaja itself, and `apps/quirks` still exercises it).
   programme is then a join, and a join is what the demo scripts are for. A
   page of screenings is filled in with one `GET /movies?ids=…` rather than a
   call per row, which is why that filter exists.
+
 - `apps/seating` (gRPC) owns live seat state: `GetSeatMap`, `BookSeats`, and
   the streaming `WatchSeats`. **Buying is one call** — `BookSeats` is all or
   nothing, and it is the only write in the demo, which is what makes it the one
@@ -133,7 +134,7 @@ back.
 
 ```
 home/
-  src/pages/       one file per route (index, docs/[platform], privacy, 404)
+  src/pages/       one file per route (index, stories/, docs/[platform], privacy, 404)
   src/layouts/     the page shell — <head>, header, footer
   src/components/  everything reused across pages
   src/data/        the lists a page is built from, out of its markup
@@ -143,6 +144,13 @@ home/
 ```
 
 - `public/assets/` is screenshots and demo videos only.
+- **The site is told as stories, and a story is titled by the sentence it
+  starts from.** `data/stories.ts` is the list; the home page opens on one, told
+  in real close-ups of the message, the canvas and the log, and
+  `pages/stories/<slug>.astro` is the full telling, a short article of numbered
+  steps. The header holds the ways in, so the home page repeats none of them,
+  and the map sits under the story as how Kaja works. "Stories" is the one word for them: use cases,
+  recipes, walkthroughs and explorations were all considered.
 - **The palette is kaja-ui's.** The site is built from the same shadcn neutral
   tokens as the app — `background`, `foreground`, `card`, `muted`,
   `muted-foreground`, `border`, `primary`, `accent`, `ring` — dark values only,
