@@ -28,16 +28,21 @@ export const stories: Story[] = [
     api: "Linear MCP",
     ask: "Use Kaja to teach me how Linear MCP works",
     title: "Learn an API from your agent",
-    says: "The agent connects Linear, writes a lesson as a script and runs it. You read the lesson on the canvas, with every call it made one click away.",
+    says: "The agent connects Linear, tries it out and writes a lesson as a script. You read the lesson in Kaja and can check every call it made.",
     pictures: {
       ask: { src: "/assets/story-linear-ask.png", width: 506, height: 86, alt: "The message in Claude Code: Use Kaja to teach me how Linear MCP works" },
       canvas: {
         src: "/assets/story-linear-canvas.png",
-        width: 1568,
-        height: 723,
-        alt: "Kaja's canvas with two steps of the lesson, each a caption over a call and the table it returned",
+        width: 1724,
+        height: 592,
+        alt: "Kaja's canvas with one step of the lesson: a caption, the ListIssues call under it and the table of issues it returned",
       },
-      log: { src: "/assets/story-linear-log.png", width: 1473, height: 567, alt: "Kaja's log of the ten calls the lesson made, one of them a tool error" },
+      log: {
+        src: "/assets/story-linear-log.png",
+        width: 1791,
+        height: 634,
+        alt: "Kaja's log of the four calls the lesson made, the failed one open on the error Linear answered with",
+      },
     },
   },
 ];
