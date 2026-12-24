@@ -28,7 +28,7 @@ export const stories: Story[] = [
     api: "Linear MCP",
     ask: "Use Kaja to teach me how Linear MCP works",
     title: "Learn an API from your agent",
-    says: "The agent connects Linear, writes a lesson as a script and runs it. You read the lesson on the canvas, with every call it made one click away.",
+    says: "The agent connects Linear, tries it out and writes a lesson as a script. You read the lesson in Kaja and can check every call it made.",
     pictures: {
       ask: { src: "/assets/story-linear-ask.png", width: 506, height: 86, alt: "The message in Claude Code: Use Kaja to teach me how Linear MCP works" },
       canvas: {
